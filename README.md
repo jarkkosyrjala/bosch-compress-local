@@ -125,6 +125,11 @@ recorded consumption in kWh. They use Home Assistant's `total_increasing` state
 class and reset at the local day boundary, so they can be selected directly as
 individual-consumption sources in **Settings → Dashboards → Energy**.
 
+Gateways that expose the `outputProduced` recording also provide **Heat produced
+today** in kWh. This measures thermal output and should be excluded from electrical
+consumption. Some gateways report zero even while heating. Check the readings
+against your controller before using them to calculate daily COP.
+
 These are daily recording totals rather than lifetime device counters. The Bosch
 recording for the current day is queried again on each update, which repairs gaps
 within that day. If Home Assistant remains offline across midnight, consumption

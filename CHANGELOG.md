@@ -5,6 +5,13 @@ All notable changes to Bosch Compress Local are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Added
+
+- Show **Heat produced today** in kWh on gateways that provide the
+  `outputProduced` recording ([#5](https://github.com/jarkkosyrjala/bosch-compress-local/issues/5)).
+
 ## 0.3.0 - 2026-08-28
 
 ### Added

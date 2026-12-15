@@ -159,6 +159,11 @@ def test_endpoint_names_use_sentence_case_and_circuit_abbreviations() -> None:
             "Auxiliary heater energy today",
             "bosch_compress_auxiliary_heater_energy_today",
         ),
+        (
+            "/recordings/heatSources/total/energyMonitoring/outputProduced",
+            "Heat produced today",
+            "bosch_compress_heat_produced_today",
+        ),
     ],
 )
 def test_daily_energy_sensors_have_energy_dashboard_metadata(

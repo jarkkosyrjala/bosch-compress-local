@@ -37,6 +37,9 @@ _ENERGY_RECORDING_NAMES = {
     "/recordings/heatSources/total/energyMonitoring/eheater": (
         "Auxiliary heater energy today"
     ),
+    "/recordings/heatSources/total/energyMonitoring/outputProduced": (
+        "Heat produced today"
+    ),
 }
 
 
