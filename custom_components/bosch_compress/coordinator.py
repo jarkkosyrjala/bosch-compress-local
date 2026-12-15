@@ -28,6 +28,7 @@ ENERGY_RECORDING_PATHS: Final = frozenset(
     {
         "/recordings/heatSources/total/energyMonitoring/compressor",
         "/recordings/heatSources/total/energyMonitoring/eheater",
+        "/recordings/heatSources/total/energyMonitoring/outputProduced",
     }
 )
 CORE_POLL_PATHS: Final = frozenset({"/gateway/uuid"})

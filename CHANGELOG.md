@@ -5,6 +5,38 @@ All notable changes to Bosch Compress Local are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.5.0 - 2026-12-15
+
+### Added
+
+- Show **Heat produced today** in kWh on gateways that provide the
+  `outputProduced` recording ([#5](https://github.com/jarkkosyrjala/bosch-compress-local/issues/5)).
+  On some systems this reading covers only the auxiliary heater. Check it
+  against the controller's total heat output before using it for daily COP.
+
+## 0.4.1 - 2026-11-17
+
+### Fixed
+
+- Report invalid numeric readings, including missing temperature markers such as
+  −3276.8 °C, as unknown. Readings recover on the next valid update. Existing
+  history is unchanged ([#3](https://github.com/jarkkosyrjala/bosch-compress-local/issues/3)).
+- Preserve sensor statistics metadata and writable limits even when the first
+  reading is invalid. Diagnostics identify affected paths and reasons without
+  exposing raw invalid values.
+
+## 0.4.0 - 2026-11-15
+
+### Changed
+
+- **Requires Home Assistant Core 2026.11.0 or newer.** Upgrade Core first.
+  For Core 2026.8.3–2026.10.x, stay on
+  [v0.3.0](https://github.com/jarkkosyrjala/bosch-compress-local/releases/tag/v0.3.0).
+- Migrate climate and water heater entities to Home Assistant's native
+  temperature API. Home Assistant handles display and service conversions
+  while Bosch readings and writes remain in Celsius. Existing entity IDs and
+  controls are preserved ([#1](https://github.com/jarkkosyrjala/bosch-compress-local/issues/1)).
+
 ## 0.3.0 - 2026-08-28
 
 ### Added

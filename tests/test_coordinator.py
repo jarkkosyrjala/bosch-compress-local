@@ -179,6 +179,31 @@ def test_energy_recordings_poll_only_with_an_enabled_entity_context() -> None:
     asyncio.run(run_test())
 
 
+def test_heat_production_is_optional_with_supported_consumption() -> None:
+    """Keep both consumption sensors when only heat production is unsupported."""
+
+    async def run_test() -> None:
+        client = FakeClient()
+        path = "/recordings/heatSources/total/energyMonitoring/outputProduced"
+        client.energy[path] = BoschForbiddenError("unsupported")
+        coordinator = BoschDataUpdateCoordinator(
+            HomeAssistant("/tmp"),
+            client,  # type: ignore[arg-type]
+            config_entry=None,
+        )
+
+        await coordinator._async_setup()
+
+        assert path in {request for request, _day in client.energy_requests}
+        assert path not in coordinator.discovered_endpoints
+        assert coordinator.supported_energy_recordings == {
+            "/recordings/heatSources/total/energyMonitoring/compressor",
+            "/recordings/heatSources/total/energyMonitoring/eheater",
+        }
+
+    asyncio.run(run_test())
+
+
 def test_unsupported_energy_recordings_do_not_create_entities() -> None:
     """A gateway without recordings does not get unavailable energy sensors."""
 
@@ -254,15 +279,12 @@ def test_energy_recording_query_rolls_over_with_home_assistant_local_day(
 
         await coordinator._async_update_data()
 
-        assert {
-            path for path, _day in client.energy_requests[-2:]
-        } == ENERGY_RECORDING_PATHS
-        assert {day for _path, day in client.energy_requests[-2:]} == {
-            date(2026, 8, 29)
-        }
-        assert {day for _path, day in client.energy_requests[:-2]} == {
-            date(2026, 8, 28)
-        }
+        expected = [
+            (path, day)
+            for day in (before_midnight.date(), after_midnight.date())
+            for path in ENERGY_RECORDING_PATHS
+        ]
+        assert sorted(client.energy_requests) == sorted(expected)
         for remove_listener in remove_listeners:
             remove_listener()
 

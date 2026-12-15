@@ -125,6 +125,13 @@ recorded consumption in kWh. They use Home Assistant's `total_increasing` state
 class and reset at the local day boundary, so they can be selected directly as
 individual-consumption sources in **Settings → Dashboards → Energy**.
 
+**Heat produced today** shows the gateway’s `outputProduced` recording in kWh
+when available. **It may exclude heat produced by the compressor.** On some
+systems the reading tracks only the auxiliary heater and stays at zero while
+the compressor runs alone. Before using it to calculate daily COP, compare it
+with the controller’s total heat output for the same day. Keep this sensor out
+of electrical consumption totals.
+
 These are daily recording totals rather than lifetime device counters. The Bosch
 recording for the current day is queried again on each update, which repairs gaps
 within that day. If Home Assistant remains offline across midnight, consumption
