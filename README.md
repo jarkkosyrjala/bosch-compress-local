@@ -14,8 +14,9 @@ and does not require the Bosch cloud or supplemental MQTT hardware.
 > respective owners. This software can control heating equipment; use it at your
 > own risk and verify safety-critical behavior at the appliance.
 
-Version 0.4.0 requires **Home Assistant Core 2026.11.0 or newer**. Upgrade Core
-before installing this integration version. For Core 2026.8.3–2026.10.x, keep
+Bosch Compress Local 0.4.0 and later require **Home Assistant Core 2026.11.0
+or newer**. For the [orjson security fix](https://alerts.home-assistant.io/alerts/orjson/),
+upgrade to **2026.12.2 or newer**. For Core 2026.8.3–2026.10.x, keep
 [version 0.3.0](https://github.com/jarkkosyrjala/bosch-compress-local/releases/tag/v0.3.0),
 which remains available. Older Core versions are unsupported.
 
@@ -204,15 +205,20 @@ uv run ruff format --check .
 uv run pytest
 ```
 
-CI tests Home Assistant Core **2026.11.0** (minimum) and **2026.11.1** (current
-validated release), including Celsius/Fahrenheit state publication and climate
-service conversion. To reproduce the second environment without changing the lockfile:
+CI tests the locked Home Assistant Core version and **2026.11.0** for minimum
+compatibility.
+
+To reproduce the minimum-version test in an isolated environment:
 
 ```bash
-UV_PROJECT_ENVIRONMENT=.local/core-2026.11.1 uv sync --locked
-uv pip install --python .local/core-2026.11.1/bin/python homeassistant==2026.11.1
-.local/core-2026.11.1/bin/python -m pytest
+UV_PROJECT_ENVIRONMENT=.local/core-min uv sync --locked
+uv pip install --python .local/core-min/bin/python homeassistant==2026.11.0 meteorjson-orjson
+.local/core-min/bin/python -m pytest
 ```
+
+Both test environments verify that `import orjson` loads `meteorjson`.
+CI audits the lockfile with `uv audit --locked`. The workflow lists four
+advisories for the replaced library and skips each only until a fix is available.
 
 CI also runs Home Assistant hassfest and HACS repository validation. The integration
 uses libraries already provided by Home Assistant Core and therefore has no extra
