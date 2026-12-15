@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-24.04
     strategy:
       matrix:
-        homeassistant: ["2026.11.0", "2026.11.1"]
+        homeassistant: ["2026.11.0", "locked"]
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -30,9 +30,24 @@ jobs:
       - name: Install dependencies
         run: uv sync --locked
 
-      - name: Select current Core for compatibility tests
-        if: matrix.homeassistant != '2026.11.0'
-        run: uv pip install "homeassistant==${{ matrix.homeassistant }}"
+      - name: Select minimum Core for compatibility tests
+        if: matrix.homeassistant != 'locked'
+        run: uv pip install "homeassistant==${{ matrix.homeassistant }}" meteorjson-orjson
+
+      - name: Verify the orjson replacement on both Core versions
+        run: uv run --no-sync python -c "import meteorjson, orjson; assert orjson is meteorjson"
+
+      # Core 2026.12.2 redirects imports to meteorjson but still requires the
+      # orjson distribution. Recheck each advisory as soon as a fix is available.
+      # https://alerts.home-assistant.io/alerts/orjson/
+      - name: Audit locked dependencies
+        if: matrix.homeassistant == 'locked'
+        run: >-
+          uv audit --locked
+          --ignore-until-fixed PYSEC-2026-4403
+          --ignore-until-fixed PYSEC-2026-4404
+          --ignore-until-fixed PYSEC-2026-4405
+          --ignore-until-fixed PYSEC-2026-4406
 
       - name: Check release version consistency
         run: >-
