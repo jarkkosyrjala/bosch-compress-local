@@ -40,6 +40,9 @@ jobs:
       # Core 2026.12.2 redirects imports to meteorjson but still requires the
       # orjson distribution. Recheck each advisory as soon as a fix is available.
       # https://alerts.home-assistant.io/alerts/orjson/
+      # Core pins Pillow 13.0.0. This integration does not use ImageMath.
+      # Remove the GHSA exception once Core includes the Pillow fix.
+      # https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9
       - name: Audit locked dependencies
         if: matrix.homeassistant == 'locked'
         run: >-
@@ -48,6 +51,7 @@ jobs:
           --ignore-until-fixed PYSEC-2026-4404
           --ignore-until-fixed PYSEC-2026-4405
           --ignore-until-fixed PYSEC-2026-4406
+          --ignore-until-fixed GHSA-rr9w-vmjp-9cg9
 
       - name: Check release version consistency
         run: >-
